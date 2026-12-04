@@ -468,7 +468,7 @@ sharpens T-022 before cycle 4).
 | **T-157** | AAC crosswalks refreshed: OWASP Agentic Top 10 and LLM 2026, EU AI Act after the Omnibus (Reg. 2026/1744) plus EN 18286, NIST's agent work, MITRE ATLAS, CSA AI Controls Matrix, Singapore's agentic framework (G6) | `ai-assurance-catalog` | medium | — |
 | **T-158** | L3 templates for the organisation-level parts (AI policy, risk register, impact assessment per ISO 42005, roles, incident handling), each filled from evidence the system already produces (G6) | `ai-assurance-catalog` | medium | T-157 |
 | **T-159** | One eval rule compiled into three tools: KQL with a workbook, PromQL with Grafana, Databricks SQL with an alert; on top of MLflow, Langfuse, Foundry or AgentCore results, never our own store (G7) | `eval-harness-framework` | medium | — |
-| **T-160** | Market scan: does anyone compile neutral eval rules into the client's own tools ("Sigma for agents")? What have Foundry, AgentCore, MLflow and OpenLIT shipped since mid-2026 (G7) | `clean-ai-engineering` | small | — |
+| **T-160** | Market scan: does anyone compile neutral eval rules into the client's own tools ("Sigma for agents")? What have Foundry, AgentCore, MLflow and OpenLIT shipped since mid-2026. Also AgentTwin's peers: does anyone simulate stateful systems that enforce spec rules and judge by world state, including owed actions (G7, G4) | `clean-ai-engineering` | small | — |
 
 ### Cycle 1 · Support agent · clothing · A6 · Open Stack: finish it, production grade
 
