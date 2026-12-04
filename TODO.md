@@ -35,6 +35,7 @@ just the claim.
 | **G7 · Eval harness: the content layer** | Like Sigma rules and Prometheus mixins: neutral quality, domain and cost rules, compiled into the dashboards and alerts of the tool the client already runs, on top of the platforms' own eval engines. Security rules come from ATR | One rule runs as KQL with a workbook, PromQL with Grafana, and Databricks SQL with an alert |
 | **G8 · Stay current** | The field moves monthly; we adopt what ships and retire our own parts | A monthly watch list exists, and at least one of our parts has been retired in favour of something adopted |
 | **G9 · Fund it** | Grants and paying pilots now; a VC round once the proof exists | 3–5 design partners, the benchmark published, an outsider install, a second person on the team |
+| **G10 · Many agents working together (the meta harness)** | Several agents delegating to each other: supervisor and workers (hub and spoke), handoffs between peers, agents of other teams or companies reached over A2A, found through a registry. We adopt A2A, Agent Cards, MCP, a registry and a gateway; we build only what none of them checks | A two-agent system (FNOL calling a garage agent built on another framework) passes the multi-agent capabilities AHC-0046 to AHC-0052, its owed actions are checked across both agents in one AgentTwin world, and a registry admits an agent only with a current proof bundle |
 
 ### The tiers
 
@@ -55,6 +56,7 @@ robustness march already under way. B starts when A's planted-bug run is done.
 - ☐ **The readiness bar** as a spec: levels L0–L3, each line with its evidence and the standard it maps to, a claim tree in the style of a safety case; then give each of our four agents its level and its missing lines (T-153)
 - ☐ **Agent bug hunt:** shortlist 5 public sample agents (Microsoft, AWS, Google, OpenAI, LangGraph) that use MCP or simple tool functions; judge each by its own stated policy in AgentTwin; disclose privately with a suggested fix (T-161)
 - ☐ **Crosswalks refreshed:** OWASP Agentic and LLM 2026, EU AI Act after the Omnibus plus EN 18286, NIST's agent work, MITRE ATLAS, CSA AI Controls Matrix, Singapore (T-157)
+- ☐ **Framework claims audit** (Jepsen-style), after B2 and the bug hunt: each framework's own claims, word for word, tested on our machine; every flaw sent privately to the vendor with **the fix, stated as the AHC capability it misses and how our reference implementation meets it**; their reply included; re-tested on each release (T-169)
 - ☐ ASSERT's test cases imported as AgentTwin scenarios, and the head-to-head on one written policy (T-141)
 
 ### Tier B · One agent, proven production ready (the support agent)
@@ -77,6 +79,7 @@ robustness march already under way. B starts when A's planted-bug run is done.
 - ☐ TraceSource converts every trace format into OpenTelemetry GenAI (T-145); cost output in FOCUS columns (T-146)
 - ☐ A2A Agent Cards, AG-UI events, Temporal as the reference durable engine (T-147)
 - ☐ ATR adopted as the security rule family (T-163)
+- ☐ **Multi-agent design, end to end on paper first:** hub and spoke, peer handoff, A2A across organisations, the registry, identity between agents; what we adopt and what only we build (T-170)
 - ☐ Long-run and portability benchmark B5 (T-152)
 - ☐ Monthly watch list (T-143) · 👤 a public name for our harness (T-142)
 
@@ -96,6 +99,7 @@ robustness march already under way. B starts when A's planted-bug run is done.
 - ☐ FNOL and the hotel concierge brought to L2 (T-156)
 - ☐ L3 templates for the organisation-level parts (T-158)
 - ☐ New kinds of agent: subagents, A2A, a task that waits for days (Step 3)
+- ☐ **Multi-agent build:** FNOL calls a garage agent on another framework over A2A, through a gateway and a registry; owed actions checked across both agents (T-171); multi-agent bugs added to the benchmarks and the claims audit (T-172)
 - ☐ The Agent Reliability Report published, after the hunt's disclosures (T-164)
 - ☐ 3–5 design partners: paid production-readiness pilots (T-165)
 - ☐ Grants and cloud credits now; the VC round when this tier's exit test is met (T-166) · 👤 board seat and DPIIT; a second person
@@ -545,6 +549,10 @@ sharpens T-022 before cycle 4).
 | **T-165** | 3–5 design partners: a paid production-readiness assessment that ends with a proof bundle for their agent (G9) | company | large | T-154 |
 | **T-166** | Funding: research grants and cloud credits now, the project added to ~/Funding-Candidates.html; a VC round when Tier E's exit test is met (G9) | company | medium | 👤 |
 | **T-168** | **The 62 ops questions** (`evalharness.ops_catalog`: 12 built, 7 partly, 43 not built). Step 1: for each unbuilt one, record whether the client's platform already answers it natively (adopt that screen) or only we can (build it). Step 2: groups A, B, H, L for the support agent's L2 proof (Tier B). Step 3: the rest as the compiled content pack (Tier D) (G5, G7) | `eval-harness-framework` | large | T-159 |
+| **T-169** | **Framework claims audit, Jepsen-style.** Collect each framework's claims word for word (URL, date, version); turn each into a property, mostly AHC capabilities; build the agent the framework's own way (official sample or documented pattern); run the same faults on all (crash mid-tool, duplicate delivery, timeouts, withdrawn approvals, waits of days, injection, budgets under retry); grade holds / holds with documented caveat / does not hold / never claimed (only the third is a flaw). Each flaw goes privately to the vendor with the fix: the AHC capability and how the reference implementation meets it. 90 days, their reply included, re-run every release. Open-source frameworks on our own machine only (G4) | family | large | T-148 · T-161 |
+| **T-170** | **Multi-agent design (the meta harness), on paper first.** Topologies: supervisor and workers (hub and spoke), peer handoff, A2A across organisations. Adopt: A2A v1.0 and Agent Cards, MCP, the framework's own orchestration (Microsoft Agent Framework, LangGraph, ADK), a registry (MCP Registry, AGNTCY/OASF or the cloud's agent catalog), agentgateway for routing, OAuth token exchange (RFC 8693) and SPIFFE for identity between agents, W3C trace context across hops. Build only the gaps: authority never grows through delegation, budgets and depth bounded across agents, an owed action that crosses agents (A promises, B must do it), a registry that admits an agent only with a current proof bundle, multi-agent AgentTwin worlds. AHC already has A7 (Multi-Agent System) and AHC-0046 to 0052; add what is missing (registry, discovery, identity between agents, the A2A contract, an archetype for agents of other organisations) (G10) | family | medium | — |
+| **T-171** | **Multi-agent build:** FNOL calls a garage agent built on another framework over A2A, through a gateway and a registry; one AgentTwin world holds both agents' systems; owed actions and authority checked across both (G10) | `reference-agent` · `agenttwin` | large | T-170 · T-147 |
+| **T-172** | Multi-agent bugs (authority gained through delegation, a lost handoff, a cycle, a sub-agent's failure not contained, an owed action dropped between agents) added to the planted-bug set and the claims audit (G10, G4) | family | medium | T-171 · T-148 |
 | **T-167** | Close the support agent's L2 gaps: stop a run in progress (AHC-0054), secrets check on output, model-version regression run, rollback and canary, load test, AI bill of materials, runbooks and a practised incident, a shadow period with SLOs (G5) | `reference-agent` | large | T-153 |
 
 ### Cycle 1 · Support agent · clothing · A6 · Open Stack: finish it, production grade
