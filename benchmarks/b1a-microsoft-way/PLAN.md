@@ -1,7 +1,7 @@
 # B1a · The same agent, built the Microsoft way and our way
 
-**Status:** plan written 5 Dec 2026, **awaiting the owner's review**. Nothing has
-been built or run. Once approved, this file is frozen; later changes go under
+**Status:** plan written 5 Dec 2026, **frozen 5 Dec 2026** with the owner's decisions
+(below). Nothing has been built or run. From now on, later changes go under
 "Changes after freezing" with the date and the reason.
 
 Work item: T-175 in [TODO.md](../../TODO.md), Tier A, goal G4. It is the first
@@ -127,6 +127,10 @@ so that our tests are shown to work before we use them on anyone else.
    and Foundry hosting later; or set up an Azure account now.
 4. **Sharing.** Send the gaps to Microsoft only after B2 is published, privately
    first, with their reply included (recommended).
+
+## Decisions taken (owner, 5 Dec 2026)
+
+The recommendations, all four: builder: a fresh Claude Code session limited to Microsoft's documentation; model: the same gpt-oss-120b on Groq for both agents; Azure: local first with Microsoft's open-source pieces, Azure services later; sharing: nothing goes to Microsoft before B2 is published, and then privately first.
 
 ## Changes after freezing
 

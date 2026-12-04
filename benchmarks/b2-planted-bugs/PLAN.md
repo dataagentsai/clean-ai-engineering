@@ -1,7 +1,7 @@
 # B2 · Planted bugs: does each testing method catch real failures?
 
-**Status:** plan written 5 Dec 2026, **awaiting the owner's review**. Nothing has
-been planted or run. Once the owner approves it, this file is frozen: any later
+**Status:** plan written 5 Dec 2026, **frozen 5 Dec 2026** with the owner's decisions
+(below). Nothing has been planted or run. From now on any later
 change is added at the bottom under "Changes after freezing", with the date and
 the reason, and the original text stays.
 
@@ -185,6 +185,10 @@ and a free judge.
 3. **ASSERT.** Try it (recommended), accepting it may be reported as "not run"?
 4. **Publishing.** Publish the report even if M1 does worse than expected
    (recommended, per principle 9 of the Project Bible)?
+
+## Decisions taken (owner, 5 Dec 2026)
+
+The recommendations, all four: agent: the reference support agent; judge: gpt-oss-120b on Groq, free; ASSERT: tried, reported as "not run" if it cannot be set up without changing the agent; publishing: the report is published whatever the result.
 
 ## Changes after freezing
 
