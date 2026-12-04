@@ -51,7 +51,7 @@ robustness march already under way. B starts when A's planted-bug run is done.
 
 ### Tier A · Prove the method (next)
 
-- ☐ **Planted bugs (B2):** write the plan before the run, plant about 20 defects in a working agent, measure what AgentTwin, reply-only judges and ASSERT each catch. Omission catching is the headline number (T-148)
+- ▶ **Planted bugs (B2):** plan written 5 Dec ([benchmarks/b2-planted-bugs/PLAN.md](benchmarks/b2-planted-bugs/PLAN.md)); 👤 the owner reviews its four decisions, then it is frozen. Then plant about 20 defects in a working agent, measure what AgentTwin, reply-only judges and ASSERT each catch. Omission catching is the headline number (T-148)
 - ☐ **The readiness bar** as a spec: levels L0–L3, each line with its evidence and the standard it maps to, a claim tree in the style of a safety case; then give each of our four agents its level and its missing lines (T-153)
 - ☐ **Agent bug hunt:** shortlist 5 public sample agents (Microsoft, AWS, Google, OpenAI, LangGraph) that use MCP or simple tool functions; judge each by its own stated policy in AgentTwin; disclose privately with a suggested fix (T-161)
 - ☐ **Crosswalks refreshed:** OWASP Agentic and LLM 2026, EU AI Act after the Omnibus plus EN 18286, NIST's agent work, MITRE ATLAS, CSA AI Controls Matrix, Singapore (T-157)
