@@ -74,6 +74,18 @@ adapter from that comparison is already Step 1 (T-036, T-037).
 - ☐ Say what we are: the assurance layer that works with any framework (T-137)
 - ☐ One install and a quickstart: no sibling checkouts, no key (T-136)
 
+**Position set by the owner, 5 Dec 2026** (see "The position" in
+[PROJECT_BIBLE.md](PROJECT_BIBLE.md)): we are the Lego-block assembler. We work
+with every framework, use what each one ships, and build only the gaps across
+create, test, deploy, long-running production and operations. Follow-ups from the
+Microsoft comparison the same day:
+
+- ☐ Adapter for Microsoft Agent Framework through its middleware. It must pass the frozen port tests (alongside T-036 and T-037)
+- ☐ Write our guardrail rules out as Agent Control Specification YAML, and let the Agent Governance Toolkit enforce them. This settles which layer enforces in agents built without our harness
+- ☐ Bring ASSERT's generated test cases in as AgentTwin scenarios, so they are judged on what changed in the world
+- ☐ Choose a public name for our agent harness. Microsoft's runtime is also called "Agent Harness"
+- ☐ A watch list of framework releases (Microsoft, AWS, Google, Anthropic, OpenAI, LangChain), checked monthly: what to adopt, and which of our parts to retire
+
 ### Fixes found along the way
 
 - ✅ AgentTwin's setup command crashed on some id formats (T-122, 19 Oct)

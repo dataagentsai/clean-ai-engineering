@@ -52,6 +52,32 @@ that does it is in [TODO.md](TODO.md).
 
 ---
 
+## The position: the assembler (set by the owner, 5 Dec 2026)
+
+**We are the Lego-block assembler for production agents. We are open, we work
+with every agent framework, and we connect the dots across the whole life of an
+agent.** That life is: create, test, deploy, run for a long time in production,
+and operate it. The cross-cutting concerns (cost, security, reliability,
+observability, governance) are covered in every one of those stages.
+
+The field moves fast. Microsoft, AWS, Google, Anthropic, OpenAI and the open-source
+projects will keep shipping runtimes, guardrails and evaluators. We do not race
+them. We use what they ship, and use it well, behind our ports. We build only the
+gaps between their pieces and the joins that no single vendor owns. Examples of
+such gaps: a stateful simulated world (AgentTwin), rules traced from a spec to
+evidence (AOAS, AAC), and cost and risk joined for each agent.
+
+**Forbids:** building a component that a maintained open framework or cloud
+service already does well. Locking a user into our own runtime. Writing our own
+format where an open standard exists (for example, guardrails go out as the
+Agent Control Specification, not as a format of our own).
+**Already decided:** the agent harness is our reference implementation, not a
+product that competes with other runtimes. Each new framework (Microsoft Agent
+Framework, LangGraph, Claude Agent SDK, OpenAI Agents SDK, Google ADK) gets an
+adapter that passes the frozen port tests before we claim it.
+
+---
+
 ## The principles
 
 Ten. Each states what it **forbids** — a principle that cannot be violated is not
