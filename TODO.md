@@ -4,6 +4,34 @@
 no repository keeps another list. `reference-agent/TODO.md` was merged in and
 deleted on 2026-09-16. Item numbers never change, because commits cite them.
 
+## The goals (set with the owner, 5 Dec 2026)
+
+*Every progress report opens with this table, then the robustness march below.*
+
+These sharpen [the goal](#the-goal) after the comparison with Microsoft and the
+standards research ([reports/Agent ecosystem de facto standards.md](reports/Agent%20ecosystem%20de%20facto%20standards.md)).
+The position behind them is in [PROJECT_BIBLE.md](PROJECT_BIBLE.md), "The
+position": we are the Lego-block assembler. We use what clouds and open source
+ship and build only the missing parts. **The most important goal is G5:** when we
+build a vertical agent, we hand over proof that it is production ready, not just
+the claim.
+
+| Goal | What it means | Done when | Items |
+|---|---|---|---|
+| **G1 · Works with every framework** | Our parts plug into whichever framework a team chose | Microsoft Agent Framework, LangGraph, Claude Agent SDK and OpenAI Agents SDK adapters each pass the frozen port tests (Pydantic AI already does) | T-036 · T-037 · T-139 |
+| **G2 · Built on the de facto standards** | Wherever an open standard has won, we use it instead of our own format | Every "Adopt" row in the standards report has an adapter, or an owner and a date | T-140 · T-145 · T-146 · T-147 |
+| **G3 · Usable by people who did not write it** | One install, and our specs readable by any coding agent | An outsider gets a gate verdict within one hour; the specs ship as an Agent Skill | T-136 · T-137 · T-138 · T-144 |
+| **G4 · Prove the suite works** | Benchmarks an outsider would trust, with the baseline given its best shot and the plan written down before the run | B1–B5 run and published, losses included | T-148 to T-152 |
+| **G5 · Prove each vertical agent is production ready** | A readiness level (L0 demo, L1 pilot, L2 production, L3 regulated) backed by a proof bundle: claims, evidence, replay, planted-bug results, shadow-period numbers, open gaps; signed, tied to the exact build, expired by any change, re-checkable with one command | The support agent holds an L2 bundle that someone outside re-ran and reached the same verdict; then FNOL and the hotel concierge | T-153 to T-156 |
+| **G6 · Standards coverage kept current** | Crosswalks to the frameworks buyers' risk teams use, plus templates for the organisation-level parts | AAC maps OWASP Agentic and LLM 2026, the EU AI Act after the Omnibus plus EN 18286, NIST's agent work, MITRE ATLAS, the CSA AI Controls Matrix and Singapore's agentic framework; L3 templates exist | T-157 · T-158 |
+| **G7 · Eval harness: one rule, compiled into the client's tools** | Like Sigma rules and Prometheus mixins: a neutral corpus of checks and rules, installed as ready-made dashboards and alerts in the tool the client already runs | One rule runs as KQL with a workbook, PromQL with Grafana, and Databricks SQL with an alert; a market scan confirms nobody else does it | T-159 · T-160 |
+| **G8 · Stay current** | The field moves monthly; we adopt what ships and retire our own parts | A monthly watch list exists, and at least one of our parts has been retired in favour of something adopted | T-142 · T-143 |
+
+**Order.** Planted bugs first (T-148), because a proof built on tests that cannot
+fail proves nothing. Then the readiness bar and the support agent's proof bundle
+(G5). G6 runs alongside. G1 and G2 continue through the march's Steps 1 and 2.
+G3 and G7 follow.
+
 ## Start here: the robustness march (the live todo)
 
 *Agreed with the owner on 19–20 Oct 2026. Every progress report is given against
@@ -80,11 +108,11 @@ with every framework, use what each one ships, and build only the gaps across
 create, test, deploy, long-running production and operations. Follow-ups from the
 Microsoft comparison the same day:
 
-- ☐ Adapter for Microsoft Agent Framework through its middleware. It must pass the frozen port tests (alongside T-036 and T-037)
-- ☐ Write our guardrail rules out as Agent Control Specification YAML, and let the Agent Governance Toolkit enforce them. This settles which layer enforces in agents built without our harness
-- ☐ Bring ASSERT's generated test cases in as AgentTwin scenarios, so they are judged on what changed in the world
-- ☐ Choose a public name for our agent harness. Microsoft's runtime is also called "Agent Harness"
-- ☐ A watch list of framework releases (Microsoft, AWS, Google, Anthropic, OpenAI, LangChain), checked monthly: what to adopt, and which of our parts to retire
+- ☐ Adapter for Microsoft Agent Framework through its middleware. It must pass the frozen port tests (alongside T-036 and T-037) (T-139)
+- ☐ Write our guardrail rules out as Agent Control Specification YAML, and let the Agent Governance Toolkit enforce them. This settles which layer enforces in agents built without our harness (T-140)
+- ☐ Bring ASSERT's generated test cases in as AgentTwin scenarios, so they are judged on what changed in the world (T-141)
+- ☐ Choose a public name for our agent harness. Microsoft's runtime is also called "Agent Harness" (T-142)
+- ☐ A watch list of framework releases (Microsoft, AWS, Google, Anthropic, OpenAI, LangChain), checked monthly: what to adopt, and which of our parts to retire (T-143)
 
 ### Fixes found along the way
 
@@ -414,6 +442,33 @@ sharpens T-022 before cycle 4).
 | **T-136** | **One install and a quickstart.** A new developer installs one package, creates an agent, tests it and gets a gate verdict, with no sibling checkouts, no model key and no cloud. Done when an outsider does this within one hour | family | large | T-138 · T-128 |
 | **T-137** | **Position the family as the assurance layer for any agent framework**: README and website say so, and claim only the adapters that pass the frozen port tests (today: Pydantic AI) | family | small | — |
 | **T-138** | ◐ **Design the complete package** ([PACKAGE-DESIGN.html](PACKAGE-DESIGN.html), draft 28 Nov): journey, contents, built-in controls, evaluations, assurance report, build order. Open: the owner's review and the design test | `clean-ai-engineering` | medium | — |
+
+### The goals of 5 Dec 2026: assembler, standards, proof
+
+| Item | What | Repo | Size | Needs |
+|---|---|---|---|---|
+| **T-139** | Microsoft Agent Framework adapter through its middleware, passing the frozen port tests (G1) | `reference-agent` | medium | T-048 |
+| **T-140** | Guardrail rules compiled from AOAS to Agent Control Specification YAML, running Cedar or Rego, enforced by the Agent Governance Toolkit; hook names follow ACS's eight points (G2) | family | medium | — |
+| **T-141** | ASSERT's generated test cases imported as AgentTwin scenarios, plus a head-to-head on the same written policy (G4) | `agenttwin` | medium | — |
+| **T-142** | A public name for our agent harness (G8) | family | small | 👤 |
+| **T-143** | Monthly watch list of framework and standard releases: adopt, align, or retire one of ours (G8) | `clean-ai-engineering` | small | — |
+| **T-144** | AHC, AAC and AOAS shipped as an Agent Skill plus AGENTS.md, so any coding agent builds to them (G3) | family | medium | — |
+| **T-145** | TraceSource converts every trace format (OpenInference, OpenLLMetry, vendor names) into OpenTelemetry GenAI v0.1.0; scores also written as `gen_ai.evaluation.result` and Every Eval Ever JSON (G2) | `eval-harness-framework` | medium | — |
+| **T-146** | Cost rules: tokens times a versioned price table, written in FOCUS 1.4 column names, reconciled with the billed cost (G2) | `eval-harness-framework` | small | — |
+| **T-147** | Each agent publishes an A2A Agent Card and streams AG-UI events; Temporal made the reference durable engine, with DBOS kept behind the same port (G2) | `reference-agent` | medium | — |
+| **T-148** | **B2 · Planted bugs.** About 20 known defects (double charge, skipped approval, owed action never done, cross-customer leak, over-limit refund, endless loop) planted in a working agent; detection rate of AgentTwin's state checks against reply-only judges and ASSERT. Plan written before the run (G4) | `agenttwin` | medium | — |
+| **T-149** | **B1 · Built with and without our specs.** 3 agent shapes, Claude Code and Copilot, Microsoft Agent Framework and LangGraph, 3 runs each; scored by automatic probes for AHC capabilities, AAC obligations and the four gates, plus run-to-run variation (G4) | family | large | T-144 |
+| **T-150** | **B3 · Reliability.** τ²-bench style pass^k at a high k, our harness against the framework's defaults, run as Inspect tasks (G4) | `reference-agent` | medium | T-126 |
+| **T-151** | **B4 · Guardrails hold and cost little.** PyRIT, garak and promptfoo attacks tagged with OWASP and ATLAS ids; attack success, wrongly blocked safe requests, added p95 latency and cost (G4) | `eval-harness-framework` | medium | — |
+| **T-152** | **B5 · Long runs and portability.** Kill and resume, duplicate messages, a tool down; exactly-once effects; lines changed to move between clouds and between durable engines (G4) | `reference-agent` | medium | T-147 |
+| **T-153** | **The readiness bar**, written as a spec: levels L0–L3, each line with its evidence and the standard it maps to, and a claim tree (claim, argument, evidence) in the style of a safety case (G5) | `clean-ai-engineering` | medium | — |
+| **T-154** | `tools/gates.py` produces the proof bundle: level reached, claim tree, evidence, replay recordings, planted-bug results, shadow-period numbers, open gaps; one command re-checks it (G5) | `clean-ai-engineering` | large | T-153 · T-148 |
+| **T-155** | The bundle signed (in-toto and Sigstore) and tied to commit, model version, prompts and config; any change expires it until re-run (G5) | `clean-ai-engineering` | medium | T-154 |
+| **T-156** | Someone outside re-runs the support agent's bundle and reaches the same verdict; then FNOL and the hotel concierge (G5) | family | medium | T-155 · 👤 |
+| **T-157** | AAC crosswalks refreshed: OWASP Agentic Top 10 and LLM 2026, EU AI Act after the Omnibus (Reg. 2026/1744) plus EN 18286, NIST's agent work, MITRE ATLAS, CSA AI Controls Matrix, Singapore's agentic framework (G6) | `ai-assurance-catalog` | medium | — |
+| **T-158** | L3 templates for the organisation-level parts (AI policy, risk register, impact assessment per ISO 42005, roles, incident handling), each filled from evidence the system already produces (G6) | `ai-assurance-catalog` | medium | T-157 |
+| **T-159** | One eval rule compiled into three tools: KQL with a workbook, PromQL with Grafana, Databricks SQL with an alert; on top of MLflow, Langfuse, Foundry or AgentCore results, never our own store (G7) | `eval-harness-framework` | medium | — |
+| **T-160** | Market scan: does anyone compile neutral eval rules into the client's own tools ("Sigma for agents")? What have Foundry, AgentCore, MLflow and OpenLIT shipped since mid-2026 (G7) | `clean-ai-engineering` | small | — |
 
 ### Cycle 1 · Support agent · clothing · A6 · Open Stack: finish it, production grade
 
