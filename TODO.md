@@ -4,38 +4,106 @@
 no repository keeps another list. `reference-agent/TODO.md` was merged in and
 deleted on 2026-09-16. Item numbers never change, because commits cite them.
 
-## The goals (set with the owner, 5 Dec 2026)
+## Start here: the plan (goals and tiers, set with the owner 5 Dec 2026)
 
-*Every progress report opens with this table, then the robustness march below.*
+*Every progress report opens with the tier table below, then the to-dos of the
+tier in progress. Update it whenever an item starts or finishes.*
 
-These sharpen [the goal](#the-goal) after the comparison with Microsoft and the
-standards research ([reports/Agent ecosystem de facto standards.md](reports/Agent%20ecosystem%20de%20facto%20standards.md)).
-The position behind them is in [PROJECT_BIBLE.md](PROJECT_BIBLE.md), "The
-position": we are the Lego-block assembler. We use what clouds and open source
-ship and build only the missing parts. **The most important goal is G5:** when we
-build a vertical agent, we hand over proof that it is production ready, not just
-the claim.
+**Why this plan.** On 5 Dec 2026 we compared the suite with Microsoft's 2026
+releases, researched the de facto standards
+([reports/Agent ecosystem de facto standards.md](reports/Agent%20ecosystem%20de%20facto%20standards.md))
+and scanned the market ([notes](research_notes/Market%20scan%20eval%20harness%20and%20AgentTwin/)).
+The position that came out of it is in [PROJECT_BIBLE.md](PROJECT_BIBLE.md),
+"The position": **we are the Lego-block assembler.** We use what clouds and open
+source ship, and build only the missing parts across create, test, deploy,
+long-running production and operations. **The most important goal is G5:** when
+we build a vertical agent, we hand over proof that it is production ready, not
+just the claim.
 
-| Goal | What it means | Done when | Items |
-|---|---|---|---|
-| **G1 · Works with every framework** | Our parts plug into whichever framework a team chose | Microsoft Agent Framework, LangGraph, Claude Agent SDK and OpenAI Agents SDK adapters each pass the frozen port tests (Pydantic AI already does) | T-036 · T-037 · T-139 |
-| **G2 · Built on the de facto standards** | Wherever an open standard has won, we use it instead of our own format | Every "Adopt" row in the standards report has an adapter, or an owner and a date | T-140 · T-145 · T-146 · T-147 |
-| **G3 · Usable by people who did not write it** | One install, and our specs readable by any coding agent | An outsider gets a gate verdict within one hour; the specs ship as an Agent Skill | T-136 · T-137 · T-138 · T-144 |
-| **G4 · Prove the suite works** | Benchmarks an outsider would trust, with the baseline given its best shot and the plan written down before the run | B1–B5 run and published, losses included | T-148 to T-152 |
-| **G5 · Prove each vertical agent is production ready** | A readiness level (L0 demo, L1 pilot, L2 production, L3 regulated) backed by a proof bundle: claims, evidence, replay, planted-bug results, shadow-period numbers, open gaps; signed, tied to the exact build, expired by any change, re-checkable with one command | The support agent holds an L2 bundle that someone outside re-ran and reached the same verdict; then FNOL and the hotel concierge | T-153 to T-156 |
-| **G6 · Standards coverage kept current** | Crosswalks to the frameworks buyers' risk teams use, plus templates for the organisation-level parts | AAC maps OWASP Agentic and LLM 2026, the EU AI Act after the Omnibus plus EN 18286, NIST's agent work, MITRE ATLAS, the CSA AI Controls Matrix and Singapore's agentic framework; L3 templates exist | T-157 · T-158 |
-| **G7 · Eval harness: one rule, compiled into the client's tools** | Like Sigma rules and Prometheus mixins: a neutral corpus of checks and rules, installed as ready-made dashboards and alerts in the tool the client already runs | One rule runs as KQL with a workbook, PromQL with Grafana, and Databricks SQL with an alert; a market scan confirms nobody else does it | T-159 · T-160 |
-| **G8 · Stay current** | The field moves monthly; we adopt what ships and retire our own parts | A monthly watch list exists, and at least one of our parts has been retired in favour of something adopted | T-142 · T-143 |
+✅ done · ▶ now · ☐ not started · 👤 needs the owner
 
-**Order.** Planted bugs first (T-148), because a proof built on tests that cannot
-fail proves nothing. Then the readiness bar and the support agent's proof bundle
-(G5). G6 runs alongside. G1 and G2 continue through the march's Steps 1 and 2.
-G3 and G7 follow.
+### The goals
 
-## Start here: the robustness march (the live todo)
+| Goal | What it means | Done when |
+|---|---|---|
+| **G1 · Works with every framework** | Our parts plug into whichever framework a team chose | Microsoft Agent Framework, LangGraph, Claude Agent SDK and OpenAI Agents SDK adapters each pass the frozen port tests (Pydantic AI already does) |
+| **G2 · Built on the de facto standards** | Wherever an open standard has won, we use it instead of our own format | Every "Adopt" row in the standards report has an adapter, or an owner and a date |
+| **G3 · Usable by people who did not write it** | One install, and our specs readable by any coding agent | An outsider gets a gate verdict within one hour; the specs ship as an Agent Skill |
+| **G4 · Prove the suite works** | Benchmarks an outsider would trust, plus real bugs found in real agents | B1–B5 published with their losses; real bugs disclosed and fixed |
+| **G5 · Prove each vertical agent is production ready** | A readiness level (L0 demo, L1 pilot, L2 production, L3 regulated) backed by a signed proof bundle anyone can re-check with one command | The support agent holds an L2 bundle that someone outside re-ran; then FNOL and the hotel concierge |
+| **G6 · Standards coverage kept current** | Crosswalks to the frameworks buyers' risk teams use, plus templates for the organisation-level parts | AAC maps OWASP Agentic and LLM 2026, the EU AI Act after the Omnibus plus EN 18286, NIST's agent work, MITRE ATLAS, the CSA AI Controls Matrix and Singapore's agentic framework; L3 templates exist |
+| **G7 · Eval harness: the content layer** | Like Sigma rules and Prometheus mixins: neutral quality, domain and cost rules, compiled into the dashboards and alerts of the tool the client already runs, on top of the platforms' own eval engines. Security rules come from ATR | One rule runs as KQL with a workbook, PromQL with Grafana, and Databricks SQL with an alert |
+| **G8 · Stay current** | The field moves monthly; we adopt what ships and retire our own parts | A monthly watch list exists, and at least one of our parts has been retired in favour of something adopted |
+| **G9 · Fund it** | Grants and paying pilots now; a VC round once the proof exists | 3–5 design partners, the benchmark published, an outsider install, a second person on the team |
 
-*Agreed with the owner on 19–20 Oct 2026. Every progress report is given against
-this list. Update it whenever an item starts or finishes.*
+### The tiers
+
+Each tier has an exit test. Tiers A and C run side by side, because C is the
+robustness march already under way. B starts when A's planted-bug run is done.
+
+| Tier | What it proves | Goals | Exit test | Status |
+|---|---|---|---|---|
+| **A · Prove the method** | Our tests catch real failures, in our agents and in other people's | G4 · G5 · G6 | The planted-bug number is published; the first real bug in a public sample agent is disclosed; every one of our agents has a readiness level | ▶ next |
+| **B · One agent, proven production ready** | The proof bundle works end to end | G5 · G4 | The support agent holds a signed L2 bundle that someone outside re-ran and got the same verdict | ☐ |
+| **C · Works with everything** | The assembler claim holds | G1 · G2 · G8 | Four framework adapters pass the frozen port tests; FNOL runs on two clouds; the de facto standards are adopted | ▶ (the march) |
+| **D · Usable by others** | Someone who did not write it can use it | G3 · G7 · G4 | An outsider gets a gate verdict in an hour; the with-and-without-specs benchmark is published; one rule runs in three tools | ☐ |
+| **E · Verticals and funding** | It earns, and it scales to new agents | G5 · G6 · G9 | FNOL and the hotel concierge hold L2 bundles; 3–5 design partners; the Agent Reliability Report is out; the VC checklist is met | ☐ |
+
+### Tier A · Prove the method (next)
+
+- ☐ **Planted bugs (B2):** write the plan before the run, plant about 20 defects in a working agent, measure what AgentTwin, reply-only judges and ASSERT each catch. Omission catching is the headline number (T-148)
+- ☐ **The readiness bar** as a spec: levels L0–L3, each line with its evidence and the standard it maps to, a claim tree in the style of a safety case; then give each of our four agents its level and its missing lines (T-153)
+- ☐ **Agent bug hunt:** shortlist 5 public sample agents (Microsoft, AWS, Google, OpenAI, LangGraph) that use MCP or simple tool functions; judge each by its own stated policy in AgentTwin; disclose privately with a suggested fix (T-161)
+- ☐ **Crosswalks refreshed:** OWASP Agentic and LLM 2026, EU AI Act after the Omnibus plus EN 18286, NIST's agent work, MITRE ATLAS, CSA AI Controls Matrix, Singapore (T-157)
+- ☐ ASSERT's test cases imported as AgentTwin scenarios, and the head-to-head on one written policy (T-141)
+
+### Tier B · One agent, proven production ready (the support agent)
+
+- ☐ `tools/gates.py` produces the proof bundle, re-checkable with one command (T-154)
+- ☐ **The ops questions that L2 needs:** of the eval harness's 62 ops questions (12 built, 7 partly, 43 not built on 16 Nov), finish groups A (is it working right now), B (speed), H (changes and regressions) and L (investigating an incident) for the support agent, because they are the production evidence in its proof bundle (T-168)
+- ☐ Close the support agent's L2 gaps: stop a run in progress, secrets check on output, a regression run on every model version change, rollback and canary release, a load test at expected peak, an AI bill of materials, runbooks and a practised incident (T-167)
+- ☐ A shadow period on real traffic with error targets (SLOs) defined and met (T-167)
+- ☐ Reliability benchmark B3 at a high k, run as Inspect tasks (T-150)
+- ☐ Guardrail benchmark B4: attacks tagged with OWASP and ATLAS ids, plus the guardrails' own cost and latency (T-151)
+- ☐ The bundle signed and tied to the exact build; any change expires it (T-155)
+- 👤 Someone outside re-runs the bundle (T-156)
+
+### Tier C · Works with everything (the robustness march, detail below)
+
+- ▶ Pydantic AI owns the loop (Step 1)
+- ☐ Microsoft Agent Framework (T-139), LangGraph (T-036), Claude Agent SDK (T-037), OpenAI Agents SDK (T-162)
+- ☐ AWS, then GCP (Step 2, T-123, T-124) · 👤 AWS account
+- ☐ Guardrail rules compiled to Agent Control Specification YAML, Cedar and Rego (T-140)
+- ☐ TraceSource converts every trace format into OpenTelemetry GenAI (T-145); cost output in FOCUS columns (T-146)
+- ☐ A2A Agent Cards, AG-UI events, Temporal as the reference durable engine (T-147)
+- ☐ ATR adopted as the security rule family (T-163)
+- ☐ Long-run and portability benchmark B5 (T-152)
+- ☐ Monthly watch list (T-143) · 👤 a public name for our harness (T-142)
+
+*The eval harness keeps its detailed tiers (0–11) and architecture on its own page, [eval-harness-framework/docs/PLAN.html](https://github.com/dataagentsai/eval-harness-framework/blob/main/docs/PLAN.html). Its items that serve these goals are listed here by T-number: T-145, T-146, T-151, T-159, T-163, T-168.*
+
+### Tier D · Usable by others
+
+- ☐ Review and test the package design (T-138) · 👤 its five assumed decisions
+- ☐ One install and a quickstart (T-136); say what we are (T-137)
+- ☐ The specs as an Agent Skill plus AGENTS.md (T-144)
+- ☐ Benchmark B1: agents built with and without our specs, scored by automatic probes (T-149)
+- ☐ One eval rule compiled into three tools (T-159)
+- ☐ **The rest of the 62 ops questions** as the content pack, assembler rule first: mark each one the platform already answers natively (Langfuse, App Insights, Grafana, Foundry) and point to that screen; build only the ones no platform answers, mostly cost, agent behaviour, safety and "can we trust these answers" (T-168)
+
+### Tier E · Verticals and funding
+
+- ☐ FNOL and the hotel concierge brought to L2 (T-156)
+- ☐ L3 templates for the organisation-level parts (T-158)
+- ☐ New kinds of agent: subagents, A2A, a task that waits for days (Step 3)
+- ☐ The Agent Reliability Report published, after the hunt's disclosures (T-164)
+- ☐ 3–5 design partners: paid production-readiness pilots (T-165)
+- ☐ Grants and cloud credits now; the VC round when this tier's exit test is met (T-166) · 👤 board seat and DPIIT; a second person
+
+## Detail: the robustness march (Tier C)
+
+*Agreed with the owner on 19–20 Oct 2026; since 5 Dec it is Tier C of the plan
+above. Update it whenever an item starts or finishes.*
 
 **The goal:** make all the shared parts solid (the specs AHC, AAC and AOAS, the
 agent harness, AgentTwin and the eval harness). We take one working agent, the
@@ -469,6 +537,15 @@ sharpens T-022 before cycle 4).
 | **T-158** | L3 templates for the organisation-level parts (AI policy, risk register, impact assessment per ISO 42005, roles, incident handling), each filled from evidence the system already produces (G6) | `ai-assurance-catalog` | medium | T-157 |
 | **T-159** | One eval rule compiled into three tools: KQL with a workbook, PromQL with Grafana, Databricks SQL with an alert; on top of MLflow, Langfuse, Foundry or AgentCore results, never our own store (G7) | `eval-harness-framework` | medium | — |
 | **T-160** | ✅ 5 Dec ([notes](research_notes/Market%20scan%20eval%20harness%20and%20AgentTwin/)). Eval harness: security rules are taken (ATR, "Sigma for agents", MIT), so integrate it; quality, domain and cost rules compiled into the client's tools are still open, and no one ships cost-rule packs. AgentTwin: no one has the combination; Plurai, Veris and Raindrop are closest; omission checks, rules generated from the spec and shadow mode are ours. Market scan: does anyone compile neutral eval rules into the client's own tools ("Sigma for agents")? What have Foundry, AgentCore, MLflow and OpenLIT shipped since mid-2026. Also AgentTwin's peers: does anyone simulate stateful systems that enforce spec rules and judge by world state, including owed actions (G7, G4) | `clean-ai-engineering` | small | — |
+
+| **T-161** | **Agent bug hunt.** 5 public sample agents judged by their own stated policy in AgentTwin; each confirmed bug gets a reproducible proof and a private disclosure with a suggested fix. Never a live product without permission; commercial products only through their bug bounty programmes (G4) | `agenttwin` | medium | T-107 for agents without MCP |
+| **T-162** | OpenAI Agents SDK adapter, passing the frozen port tests (G1) | `reference-agent` | medium | T-048 |
+| **T-163** | Adopt ATR (Agent Threat Rules, MIT) as the security rule family of the eval harness; our packs stay quality, domain and cost (G7) | `eval-harness-framework` | small | — |
+| **T-164** | The Agent Reliability Report: what the hunt found, how, and who fixed it, published after disclosure (G4, G9) | family | medium | T-161 |
+| **T-165** | 3–5 design partners: a paid production-readiness assessment that ends with a proof bundle for their agent (G9) | company | large | T-154 |
+| **T-166** | Funding: research grants and cloud credits now, the project added to ~/Funding-Candidates.html; a VC round when Tier E's exit test is met (G9) | company | medium | 👤 |
+| **T-168** | **The 62 ops questions** (`evalharness.ops_catalog`: 12 built, 7 partly, 43 not built). Step 1: for each unbuilt one, record whether the client's platform already answers it natively (adopt that screen) or only we can (build it). Step 2: groups A, B, H, L for the support agent's L2 proof (Tier B). Step 3: the rest as the compiled content pack (Tier D) (G5, G7) | `eval-harness-framework` | large | T-159 |
+| **T-167** | Close the support agent's L2 gaps: stop a run in progress (AHC-0054), secrets check on output, model-version regression run, rollback and canary, load test, AI bill of materials, runbooks and a practised incident, a shadow period with SLOs (G5) | `reference-agent` | large | T-153 |
 
 ### Cycle 1 · Support agent · clothing · A6 · Open Stack: finish it, production grade
 
