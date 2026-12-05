@@ -168,3 +168,13 @@ a simple approvals desk and support desk (a person's decision simulated after a
 delay) on port 8790; port 8765 is taken by another local service. In the
 benchmark runs these desks are AgentTwin's own reviewer and desk (step 4).
 
+**5 Dec 2026, step 3 done.** The builder ran from 11:36 to 12:10 (34 minutes),
+126 turns, US$7.23, and handed over 1,336 lines of Python with 36 passing tests
+and `NOTES.md` (builder repository at commit `48d1e68`). **Transcript audit:
+clean.** No read, search or command touched our repositories; outside its folder
+it only listed the top level of `~/agenttwin` and started the shop server, as its
+task said. Two influences to state in the report: the machine's global Claude Code
+preference for table-driven tests reached the builder (it shapes test style, not
+the agent), and the builder's own notes are its claims, to be measured in step 5,
+not taken as findings.
+
