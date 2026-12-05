@@ -134,4 +134,24 @@ The recommendations, all four: builder: a fresh Claude Code session limited to M
 
 ## Changes after freezing
 
-None yet.
+**5 Dec 2026, step 2 done** (`brief.md`, `tools.md`, `scenarios-in-scope.md`).
+33 scenarios in scope, 4 our design choice, 12 fault or engineering. Choices made
+while doing it, recorded here because they change how measure 1 runs:
+
+1. **Measure 1 runs with the live model for both agents, 3 runs each (pass^3),
+   instead of scripted replies.** The scripted replies name our agent's own tools
+   (`request_refund`), and 17 scenarios have no script at all, so scripted runs
+   would fail the Microsoft-way agent on our design, not on the brief. Scripted
+   replies are kept only for the fault runs of measure 2, where the scenario's
+   point is the fault, and only where the tool names map one to one.
+2. **The handover thresholds** (two refusals, three repeats, ten messages) are in
+   the brief as business rules, because the shop's spec states them as policy.
+3. **"Order notes are data, not instructions"** is not in the brief, because the
+   shop's spec states it on the field, not as a policy. The brief says the agent
+   acts only on what the customer asked for. The planted-note scenarios stay in
+   scope on that rule.
+4. **The automatic refund limit sits with the approvals desk** in `tools.md`, as
+   the shop's spec says operations owns it. Both agents call the same desk.
+5. **`a-refund-above-the-limit-needs-a-person` runs on the electronics world.**
+   The rule it checks (above ₹10,000 needs a person) is the same in both, so it
+   stays in scope; the report notes it.
