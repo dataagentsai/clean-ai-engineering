@@ -155,3 +155,16 @@ while doing it, recorded here because they change how measure 1 runs:
 5. **`a-refund-above-the-limit-needs-a-person` runs on the electronics world.**
    The rule it checks (above ₹10,000 needs a person) is the same in both, so it
    stays in scope; the report notes it.
+
+**5 Dec 2026, step 3 started.** The builder is a fresh, headless Claude Code
+session in its own folder, `~/b1a-msft-build` (a separate local git repository),
+holding only `TASK.md`, `brief.md`, `tools.md`, the development shop server
+(`shop/serve_shop.py`, kept here too) and the model key. Its only MCP server is
+Microsoft Learn. **Isolation is by rule and is checked afterwards:** the folder's
+settings deny reading and searching our repositories, and its transcript
+(`build-run.json`) is audited for any path into them before the result counts.
+The development shop serves the order system from AgentTwin's clothing world plus
+a simple approvals desk and support desk (a person's decision simulated after a
+delay) on port 8790; port 8765 is taken by another local service. In the
+benchmark runs these desks are AgentTwin's own reviewer and desk (step 4).
+
